@@ -1,0 +1,42 @@
+# Environment variables (Sensitive)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+
+# Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Node / JS dependencies and builds
+node_modules/
+dist/
+tmp/
+out/
+build/
+.next/
+.cache/
+
+# IDE / Editor configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.antigravity/
+
+# Operating System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+  "name": "Close Out Day",
+  "version": "1.0.0",
+  "description": "EOD wrap-up: summarise, surface blockers, plan tomorrow",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review today's log in .ai/log/current.md and git changes.\n\nProduce:\n1. A 3-sentence summary of what was accomplished\n2. Any items still open or blocked\n3. A short prioritised list for tomorrow\n\nThen ask: \"Should I roll up today's log into the weekly archive?\""
+  }
+}

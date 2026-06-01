@@ -1,0 +1,4 @@
+tcgplayer_id,name,set_name,card_number,rarity,image_url,type
+10001,Charizard,Base Set,4/102,Rare Holo,https://img.tcgplayer.com/charizard.jpg,Fire
+10002,Pikachu,Jungle,60/64,Common,https://img.tcgplayer.com/pikachu.jpg,Lightning
+10003,Black Luster Soldier,Yu-Gi-Oh Classic,YGLD-ENB02,Ultra Rare,https://img.tcgplayer.com/bls.jpg,Warrior

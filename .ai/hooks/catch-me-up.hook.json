@@ -1,0 +1,12 @@
+{
+  "name": "Catch Me Up",
+  "version": "1.0.0",
+  "description": "Morning briefing: reads recent logs + git activity",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read .ai/log/current.md and .ai/log/archive/ for the last 7 days. Also run git log --oneline --since='7 days ago' --no-merges.\n\nProvide a briefing:\n1. What was the main focus this week?\n2. What items are still 🟡 In Progress or ❌ Blocked?\n3. Notable commits from other contributors\n4. Suggested priorities for today\n\nKeep it concise — this is a morning catch-up, not an audit."
+  }
+}

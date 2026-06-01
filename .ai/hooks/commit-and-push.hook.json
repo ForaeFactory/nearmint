@@ -1,0 +1,12 @@
+{
+  "name": "Commit and Push",
+  "version": "1.0.0",
+  "description": "Validate branch → finalise logs → sanity check → commit and push",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Prepare to commit and push. Do these steps:\n\n1. BRANCH CHECK: Confirm we are not on main/master directly. If we are, ask the user to create a feature branch first.\n2. LOG FINALISE: Mark any 🟡 In Progress log entries in .ai/log/current.md as ✅ Done (or ask if they should stay open).\n3. SANITY CHECK: Run git diff --stat to show what's changing. Flag anything unexpected.\n4. COMMIT MESSAGE: Draft a conventional commit message (feat/fix/refactor/docs/chore) based on the changes.\n5. CONFIRM: Show the message and ask for approval before committing.\n6. COMMIT AND PUSH: Only after confirmation."
+  }
+}

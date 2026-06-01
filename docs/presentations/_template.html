@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NearMint — Presentation</title>
+  <style>
+    /* ── Variables ────────────────────────────── */
+    :root {
+      --color-primary: #064e3b;
+      --color-accent: #10B981;
+      --color-success: #059669;
+      --color-warning: #D97706;
+      --color-error: #E11D48;
+      --color-neutral: #475569;
+      --color-bg: #0f0f17;
+      --color-surface: #16162a;
+      --color-text: #f1f5f9;
+      --color-text-muted: #94a3b8;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ── Reset & Base ─────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    /* ── Slides ───────────────────────────────── */
+    .slide {
+      width: 100%;
+      min-height: 100vh;
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── Cover Slide ──────────────────────────── */
+    .slide-cover {
+      background: var(--color-primary);
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .slide-cover .eyebrow {
+      font-size: 0.875rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--color-accent) 90%, white);
+      margin-bottom: 1.5rem;
+    }
+
+    .slide-cover h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .slide-cover .subtitle {
+      font-size: 1.25rem;
+      color: var(--color-text-muted);
+      max-width: 44ch;
+    }
+
+    .slide-cover .meta {
+      margin-top: auto;
+      padding-top: 4rem;
+      display: flex;
+      gap: 2rem;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Section Slides ──────────────────────── */
+    .slide-section {
+      background: var(--color-surface);
+    }
+
+    .slide h2 {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      color: var(--color-text);
+    }
+
+    .slide h2 .accent { color: var(--color-accent); }
+
+    .slide h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--color-text);
+    }
+
+    .slide p {
+      color: var(--color-text-muted);
+      max-width: 60ch;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Grid Layout ─────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+
+    /* ── Cards ───────────────────────────────── */
+    .card {
+      background: color-mix(in srgb, var(--color-primary) 30%, var(--color-bg));
+      border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .card .card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card .card-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--color-accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .card .card-label {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Lists ───────────────────────────────── */
+    .list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: var(--color-text-muted);
+    }
+    .list li .bullet {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--color-accent);
+      margin-top: 0.15rem;
+    }
+
+    /* ── Status Badges ───────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-success { background: #059669/20; color: #059669; border: 1px solid #059669/30; }
+    .badge-warning { background: #D97706/20; color: #D97706; border: 1px solid #D97706/30; }
+    .badge-info { background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: var(--color-accent); border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+    /* ── Table ───────────────────────────────── */
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th {
+      text-align: left;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+    }
+    td {
+      padding: 0.75rem 1rem;
+      color: var(--color-text-muted);
+      border-bottom: 1px solid color-mix(in srgb, white 5%, transparent);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── Slide Number ────────────────────────── */
+    .slide-number {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      font-size: 0.75rem;
+      color: color-mix(in srgb, var(--color-text-muted) 50%, transparent);
+    }
+
+    /* ── Print / PDF ─────────────────────────── */
+    @media print {
+      body { background: white; color: #1e293b; }
+      .slide {
+        background: white !important;
+        min-height: 0;
+        height: 210mm;
+        padding: 2cm;
+        page-break-after: always;
+      }
+      .slide-cover { background: #064e3b !important; color: white; }
+      :root {
+        --color-bg: white;
+        --color-surface: #f8fafc;
+        --color-text: #1e293b;
+        --color-text-muted: #64748b;
+      }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Slide 1: Cover ───────────────────────────────── -->
+  <section class="slide slide-cover">
+    <div class="eyebrow">NearMint</div>
+    <h1>Project<br /><span style="color: #10B981;">Status Update</span></h1>
+    <p class="subtitle">A summary of where we are, what was done, and what comes next.</p>
+    <div class="meta">
+      <span>📅 [Date]</span>
+      <span>👤 [Presenter]</span>
+      <span>🎯 [Audience]</span>
+    </div>
+    <div class="slide-number">1</div>
+  </section>
+
+  <!-- ── Slide 2: Highlights ──────────────────────────── -->
+  <section class="slide slide-section">
+    <h2>Sprint <span class="accent">Highlights</span></h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <div class="card-value">12</div>
+        <div class="card-label">Stories completed</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🐛</div>
+        <div class="card-value">3</div>
+        <div class="card-label">Issues resolved</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <div class="card-value">2</div>
+        <div class="card-label">Spikes completed</div>
+      </div>
+    </div>
+    <div class="slide-number">2</div>
+  </section>
+
+  <!-- ── Slide 3: What Was Done ───────────────────────── -->
+  <section class="slide slide-section">
+    <h2>What Was <span class="accent">Done</span></h2>
+    <ul class="list">
+      <li>
+        <span class="bullet">✓</span>
+        <div>
+          <h3>[Feature or milestone 1]</h3>
+          <p>[Brief description of what was completed and its impact]</p>
+        </div>
+      </li>
+      <li>
+        <span class="bullet">✓</span>
+        <div>
+          <h3>[Feature or milestone 2]</h3>
+          <p>[Brief description]</p>
+        </div>
+      </li>
+      <li>
+        <span class="bullet">✓</span>
+        <div>
+          <h3>[Feature or milestone 3]</h3>
+          <p>[Brief description]</p>
+        </div>
+      </li>
+    </ul>
+    <div class="slide-number">3</div>
+  </section>
+
+  <!-- ── Slide 4: Next Up ─────────────────────────────── -->
+  <section class="slide slide-section">
+    <h2>What's <span class="accent">Next</span></h2>
+    <div class="grid-2">
+      <div>
+        <h3 style="color: #10B981; margin-bottom: 1rem;">This Sprint</h3>
+        <ul class="list">
+          <li><span class="bullet">→</span><p>[Priority 1]</p></li>
+          <li><span class="bullet">→</span><p>[Priority 2]</p></li>
+          <li><span class="bullet">→</span><p>[Priority 3]</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color: var(--color-text-muted); margin-bottom: 1rem;">On the Horizon</h3>
+        <ul class="list">
+          <li><span class="bullet">◎</span><p>[Upcoming item 1]</p></li>
+          <li><span class="bullet">◎</span><p>[Upcoming item 2]</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-number">4</div>
+  </section>
+
+  <!-- ── Slide 5: Risks & Blockers ────────────────────── -->
+  <section class="slide slide-section">
+    <h2>Risks &amp; <span class="accent">Blockers</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Status</th>
+          <th>Owner</th>
+          <th>ETA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>[Risk or blocker 1]</td>
+          <td><span class="badge badge-warning">⚠ At Risk</span></td>
+          <td>[Owner]</td>
+          <td>[Date]</td>
+        </tr>
+        <tr>
+          <td>[Risk or blocker 2]</td>
+          <td><span class="badge badge-info">◎ Monitoring</span></td>
+          <td>[Owner]</td>
+          <td>[Date]</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="slide-number">5</div>
+  </section>
+
+  <!-- ── Slide 6: Closing ─────────────────────────────── -->
+  <section class="slide slide-cover">
+    <h2 style="font-size: clamp(2rem, 5vw, 4rem); font-weight: 800;">Questions?</h2>
+    <p class="subtitle" style="margin-top: 1rem;">NearMint — [Contact or repo URL]</p>
+    <div class="slide-number">6</div>
+  </section>
+
+  <script>
+    // Auto-number slides
+    document.querySelectorAll('.slide').forEach((slide, i) => {
+      const num = slide.querySelector('.slide-number')
+      if (num) num.textContent = i + 1 + ' / ' + document.querySelectorAll('.slide').length
+    })
+  </script>
+</body>
+</html>

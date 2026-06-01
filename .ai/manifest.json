@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-06-01",
+  "project": {
+    "name": "NearMint",
+    "type": "new-project",
+    "teamSize": "solo"
+  },
+  "tools": [
+    "antigravity"
+  ],
+  "skills": [
+    "project-context",
+    "agent-behavior",
+    "knowledge-base",
+    "brand-identity",
+    "document-as-you-go",
+    "spec-workflow",
+    "coding-standards",
+    "conformance-rules",
+    "interaction-modes",
+    "quality-checklists",
+    "diagram-generation",
+    "presentation-gen",
+    "catch-me-up",
+    "close-out-day",
+    "commit-push",
+    "lessons-learned",
+    "glossary-keeper",
+    "correction-tracker",
+    "memory-retrieval",
+    "self-improving-skills",
+    "retrospective",
+    "accessibility-audit",
+    "accessibility",
+    "security-review",
+    "test-strategy"
+  ],
+  "techSelections": [
+    {
+      "category": "language",
+      "optionId": "typescript"
+    },
+    {
+      "category": "frontend-framework",
+      "optionId": "react"
+    },
+    {
+      "category": "backend-framework",
+      "optionId": "fastapi"
+    },
+    {
+      "category": "architecture",
+      "optionId": "monolith"
+    },
+    {
+      "category": "database",
+      "optionId": "postgres"
+    },
+    {
+      "category": "styling",
+      "optionId": "tailwind"
+    },
+    {
+      "category": "state-management",
+      "optionId": "react-query"
+    },
+    {
+      "category": "build-tool",
+      "optionId": "vite"
+    },
+    {
+      "category": "testing",
+      "optionId": "vitest"
+    },
+    {
+      "category": "deployment",
+      "optionId": "vercel"
+    }
+  ],
+  "compliance": "basic",
+  "documentation": "comprehensive",
+  "log": {
+    "verbosity": "standard"
+  },
+  "features": {
+    "presentations": true,
+    "gitlabIntegration": false
+  },
+  "brand": {
+    "projectName": "NearMint",
+    "tagline": "",
+    "primaryColor": "#064e3b",
+    "accentColor": "#10B981",
+    "tone": "friendly"
+  }
+}
